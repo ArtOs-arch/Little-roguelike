@@ -6,14 +6,15 @@
 #include "inventory.h"
 
 // Variáveis globais
-extern Player Player1;
+extern Player Self;
 extern Enemy Rat;
 extern Enemy Slime;
 extern Enemy Goblin;
-extern Enemy Spider;
-extern Enemy Skeleton;
+extern Enemy Srpelo;
+extern Enemy Chair;
 extern Inventory Inv;
 //
 extern int run;
 extern int drop;
+extern int die;
 #endif

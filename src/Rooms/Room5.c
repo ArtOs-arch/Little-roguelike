@@ -1,7 +1,12 @@
 #include <stdio.h>
+
 #include <stdlib.h>
+
 #include "Rooms.h"
+
 #include "global.h"
+
+#include "title.h"
 
 void Room5()
 {
@@ -11,10 +16,11 @@ void Room5()
     printf("----- SALA 5 -----\n");
     printf("Um frio percorre a espinha enquanto ossos se chocam no escuro...\n");
     printf("Um Esqueleto Guerreiro ergue sua espada enferrujada e avanca!\n");
+    printf("%s", CHAIR_ART);
 
-    while (Player1.life > 0 && Skeleton.life > 0 && fugir == 0)
+    while (Self.life > 0 && Chair.life > 0 && fugir == 0)
     {
-        printf("\nSua Vida: %d | Vida do Esqueleto: %d\n", Player1.life, Skeleton.life);
+        printf("\nSua Vida: %d | Vida do Esqueleto: %d\n", Self.life, Chair.life);
         printf("O que voce faz?\n");
         printf("1 - Atacar\n");
         printf("2 - Usar pocao\n");
@@ -25,19 +31,21 @@ void Room5()
         switch (açao)
         {
         case 1:
-            printf("Voce golpeia o Esqueleto, causando %d de dano!\n", Player1.attack);
-            Skeleton.life = Skeleton.life - Player1.attack;
+            printf("Voce golpeia a cadeira, causando %d de dano!\n", Self.attack);
+            Chair.life = Chair.life - Self.attack;
 
-            if (Skeleton.life > 0)
+            if (Chair.life > 0)
             {
-                printf("O Esqueleto balanca sua espada enferrujada e atinge voce, causando %d de dano!\n", Skeleton.attack);
-                Player1.life = (Player1.life + Player1.defense) - Skeleton.attack;
+                printf("A cadeira fica parada sem fazer nada, causando %d de dano psicologico!\n", Chair.attack);
+                Self.life = (Self.life + Self.defense) - Chair.attack;
             }
             else
             {
-                printf("Os ossos do Esqueleto se espalham pelo chao com um forte estrondo.\n");
-
-                dropF(Skeleton);
+                
+                printf("Apos as pernas da cadeira se espalhares pela sala, a mesma morre sem cumprir seu prosposito de ser sentada.\n");
+                
+                dropF(Chair);
+                
             }
             break;
 

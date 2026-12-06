@@ -13,4 +13,5 @@ void aliveF();
 void potionF();
 void runF();
 void dropF(Enemy inimigo);
+void resetF();
 #endif

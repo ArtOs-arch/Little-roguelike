@@ -5,18 +5,23 @@
 #include "Rooms.h"
 #include <stdlib.h>
 #include "global.h"
+#include<unistd.h>
+
 extern int run;
+extern int die;
 
 // o F na frente dos nomes significa FUNÇÃO
+//-------------------------------------------------------------------------------------
+
 void potionF()
 {
     if (Inv.potions > 0)
     {
-        Player1.life = Player1.life + 15;
+        Self.life = Self.life + 15;
         Inv.potions = Inv.potions - 1;
-        if (Player1.life > 100)
+        if (Self.life > 100)
         {
-            Player1.life = 100;
+            Self.life = 100;
         }
         printf("Voce tomou uma poçao! (+15 de life)\n");
         printf("Poções restantes: %d\n", Inv.potions);
@@ -27,21 +32,36 @@ void potionF()
     }
 }
 
-// funçao do SE nao estiver vivo
+//-------------------------------------------------------------------------------------
 void aliveF()
 {
-    if (Player1.life <= 0)
+    if (Self.life <= 0)
     {
-        printf("Voce esta morto.");
+        printf("Voce morreu...\n");
+        sleep(2);
+        die = 1;
     }
 }
+//-------------------------------------------------------------------------------------
+void resetF()
+{
+printf("Status resetados.");
+Self.life = 40;
+Self.max_life = 50;
+Self.defense = 0;
+Self.attack = 5;
+Self.level = 1;
+Self.exp = 0;
+}
 
+//-------------------------------------------------------------------------------------
 void runF()
 {
     printf("Voce fugiu! Que vergonha...\n");
     run = 1;
 }
 
+//-------------------------------------------------------------------------------------
 void dropF(Enemy inimigo)
 {
     int sorteio = rand() % 100 + 1;
@@ -49,25 +69,25 @@ void dropF(Enemy inimigo)
     if (sorteio <= 20)
     {
         printf("%s dropou %s!\n", inimigo.name, inimigo.drop[0]);
-        Player1.exp = Player1.exp + inimigo.exp;
+        Self.exp = Self.exp + inimigo.exp;
         Drop = 1;
     }
     else if (sorteio <= 40)
     {
         printf("%s dropou %s!\n", inimigo.name, inimigo.drop[1]);
-        Player1.exp = Player1.exp + inimigo.exp;
+        Self.exp = Self.exp + inimigo.exp;
         Drop = 1;
     }
     else if (sorteio <= 60)
     {
         printf("%s dropou %s!\n", inimigo.name, inimigo.drop[2]);
-        Player1.exp = Player1.exp + inimigo.exp;
+        Self.exp = Self.exp + inimigo.exp;
         Drop = 1;
     }
     else if (sorteio <= 80)
     {
         printf("%s dropou %s!\n", inimigo.name, inimigo.drop[3]);
-        Player1.exp = Player1.exp + inimigo.exp;
+        Self.exp = Self.exp + inimigo.exp;
         Drop = 1;
     }
     else
@@ -95,15 +115,16 @@ void dropF(Enemy inimigo)
         }
     }
 }
-
+//-------------------------------------------------------------------------------------
 void levelF()
 {
-    if (Player1.exp >= 100)
+    if (Self.exp >= 100)
     {
-        Player1.level++;
-        Player1.max_life = Player1.max_life + 2;
-        Player1.attack = Player1.attack + 1;
-        Player1.defense = Player1.defense + 1;
-        Player1.exp = 0;
+        printf("voce Evoluiu para o nivel %d", Self.level);
+        Self.level++;
+        Self.max_life = Self.max_life + 2;
+        Self.attack = Self.attack + 1;
+        Self.defense = Self.defense + 1;
+        Self.exp = 0;
     }
 }

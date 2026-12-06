@@ -6,7 +6,7 @@ extern const char* STATUS_TITLE;
 extern const char* RAT_ART;
 extern const char* SLIME_ART;
 extern const char* GOBLIN_ART;
-extern const char* SPIDER_ART;
-extern const char* SKELETON_ART;
-
+extern const char* SRPELO_ART;
+extern const char* CHAIR_ART;
+extern const char* TITLE_MEME;
 #endif

@@ -5,7 +5,7 @@
 // =============================================
 
 // Herói
-Player Player1 = {"", 50, 50, 0, 5, 1, 0,};
+Player Self = {"", 40, 50, 0, 5, 1, 0,};
 Inventory Inv = {{"","","","",""}, 3};
 // Inimigos
 Enemy Rat = {"Rato", 1, 20, 3, 0, 2, 5,
@@ -32,7 +32,7 @@ Enemy Goblin = {"Globin", 4, 45, 6, 3, 6, 12,
     "Pao"
 }};
 
-Enemy Spider = {"Aranha", 6, 60, 8, 3, 18, 9,
+Enemy Srpelo = {"Aranha", 6, 60, 8, 3, 18, 9,
 {
     "Antidoto",
     "Pocao_Media",
@@ -40,7 +40,7 @@ Enemy Spider = {"Aranha", 6, 60, 8, 3, 18, 9,
     "Bomba_de_Fumaca"
 }};
 
-Enemy Skeleton = {"Squeleto", 8, 80, 10, 5, 12, 25,
+Enemy Chair = {"Squeleto", 8, 80, 10, 5, 12, 25,
 {
     "Espada_Enferrujada",
     "Escudo_Velho",
@@ -50,7 +50,5 @@ Enemy Skeleton = {"Squeleto", 8, 80, 10, 5, 12, 25,
 
 // Variáveis de controle
 int run = 0;
-int vivo = 1;
 int drop;
-
-// Inimigos
+int die = 0;

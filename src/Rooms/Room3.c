@@ -1,7 +1,12 @@
 #include <stdio.h>
+
 #include <stdlib.h>
+
 #include "Rooms.h"
+
 #include "global.h"
+
+#include "title.h"
 
 void Room3()
 {
@@ -11,10 +16,11 @@ void Room3()
     printf("----- SALA 3 -----\n");
     printf("Voce ouve uma risada maliciosa ecoando pela sala...\n");
     printf("Um Goblin salta de tras de algumas caixas, empunhando uma adaga enferrujada!\n");
+    printf("%s", GOBLIN_ART);
 
-    while (Player1.life > 0 && Goblin.life > 0 && run == 0)
+    while (Self.life > 0 && Goblin.life > 0 && run == 0)
     {
-        printf("\nSua Vida: %d | Vida do Goblin: %d\n", Player1.life, Goblin.life);
+        printf("\nSua Vida: %d | Vida do Goblin: %d\n", Self.life, Goblin.life);
         printf("O que voce faz?\n");
         printf("1 - Atacar\n");
         printf("2 - Usar pocao\n");
@@ -25,19 +31,22 @@ void Room3()
         switch (action)
         {
         case 1:
-            printf("Voce atinge o Goblin, causando %d de dano!\n", Player1.attack);
-            Goblin.life = Goblin.life - Player1.attack;
+            printf("Voce atinge o Goblin, causando %d de dano!\n", Self.attack);
+            Goblin.life = Goblin.life - Self.attack;
 
             if (Goblin.life > 0)
             {
                 printf("O Goblin avanca rapidamente e desfere um golpe com sua adaga, causando %d de dano!\n", Goblin.attack);
-                Player1.life = (Player1.life + Player1.defense) - Goblin.attack;
+                Self.life = (Self.life + Self.defense) - Goblin.attack;
             }
             else
             {
-                printf("O Goblin cai de joelhos e solta um ultimo grunhido antes de tombar.\n");
 
+                printf("O Goblin cai de joelhos e solta um ultimo grunhido antes de tombar.\n");
+                
                 dropF(Goblin);
+                
+
             }
 
             break;
